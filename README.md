@@ -5,7 +5,7 @@ A personal portfolio and Markdown blog built with Next.js, React, TypeScript, an
 - Responsive project showcase, profile, and contact links.
 - Markdown articles with tags, reading times, and draft support.
 - Search and social metadata, structured data, and an XML sitemap.
-- Draw on any page: double-click, move the mouse, and click to stop (on touch, double-tap and drag). Ctrl+Z undoes and Esc clears.
+- Draw on any page: use the pencil button and drag, or double-click, move the mouse, and click to stop (on touch, double-tap and drag). Ctrl+Z undoes and Esc clears.
 - Animated emojis, paper tooltips, and interactive hover effects with reduced-motion support.
 
 ## Run locally

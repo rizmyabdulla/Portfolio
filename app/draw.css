@@ -1,7 +1,12 @@
 /* manipulation turns off double-tap zoom so a double-tap can start a drawing; pinch zoom still works */
 html { touch-action: manipulation; }
-.sketch-layer { position: absolute; top: 0; left: 0; z-index: 50; overflow: hidden; pointer-events: none; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.sketch-clear { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px dashed #8f9c9c; background: var(--paper); color: var(--ink); box-shadow: 3px 3px 0 #44454318; cursor: var(--cursor-pointer); }
-.sketch-clear:hover { background: var(--yellow); }
+.sketch-layer { position: absolute; top: 0; left: 0; z-index: 50; overflow: hidden; pointer-events: none; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.sketch-layer.is-drawing { pointer-events: auto; touch-action: none; user-select: none; cursor: var(--cursor-default); }
+.sketch-tools { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: calc(100vw - 32px); }
+.sketch-tools button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px dashed #8f9c9c; background: var(--paper); color: var(--ink); box-shadow: 3px 3px 0 #44454318; cursor: var(--cursor-pointer); }
+.sketch-tools button:hover:enabled, .sketch-tools button[aria-pressed="true"] { background: var(--yellow); }
+.sketch-tools button:disabled { opacity: .45; cursor: default; }
+.sketch-tools .sketch-color[aria-pressed="true"] { border: 2px solid var(--ink); }
+.sketch-color span { width: 18px; height: 18px; border-radius: 45% 51% 42% 48%; }
 html.is-sketching * { cursor: var(--cursor-default) !important; }
-@media print { .sketch-clear { display: none; } }
+@media print { .sketch-tools { display: none; } }
