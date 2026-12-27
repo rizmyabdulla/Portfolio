@@ -6,6 +6,8 @@ import "./globals.css";
 import "./motion.css";
 import "./portrait.css";
 import "./enhancements.css";
+import "./draw.css";
+import { SketchPad } from "@/components/sketch-pad";
 
 const display = Caveat_Brush({ weight: "400", subsets: ["latin"], variable: "--font-heading", display: "swap" });
 const handwriting = Patrick_Hand({ weight: "400", subsets: ["latin"], variable: "--font-body", display: "swap" });
@@ -42,6 +44,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           ],
         }} />
         {children}
+        <SketchPad />
       </body>
     </html>
   );

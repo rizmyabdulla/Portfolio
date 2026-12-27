@@ -1,0 +1,7 @@
+/* manipulation turns off double-tap zoom so a double-tap can start a drawing; pinch zoom still works */
+html { touch-action: manipulation; }
+.sketch-layer { position: absolute; top: 0; left: 0; z-index: 50; overflow: hidden; pointer-events: none; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.sketch-clear { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px dashed #8f9c9c; background: var(--paper); color: var(--ink); box-shadow: 3px 3px 0 #44454318; cursor: var(--cursor-pointer); }
+.sketch-clear:hover { background: var(--yellow); }
+html.is-sketching * { cursor: var(--cursor-default) !important; }
+@media print { .sketch-clear { display: none; } }
