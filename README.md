@@ -28,6 +28,7 @@ Open http://localhost:3000.
 - `content/blog/`: Markdown articles and draft templates.
 - `app/blog/blog.css`: blog and article styles.
 - `app/motion.css`: emoji, tooltip, and hover styles.
+- `public/cursors/`: the pencil cursors for light and dark themes.
 - `lib/emojis.ts` and `public/emojis/`: emoji labels, animations, and static fallbacks.
 
 The footer's motion control pauses animations and saves the preference in the browser. System reduced-motion settings are respected by default.
@@ -71,6 +72,15 @@ The rest of your article.
 Use lowercase words separated by hyphens in filenames. `title`, `description`, and `date` are required. `tags` and `draft` are optional; `draft` defaults to `false`. Add an optional `updated: "2026-11-10"` when revising an article. Dates must use `YYYY-MM-DD`; an update cannot predate the original article.
 
 `your-next-note.md` is an unpublished template. Posts with `draft: true` are excluded from the list, article routes, and sitemap. Published posts sort by date, newest first, and have reading times, canonical URLs, article metadata, and structured data. Remove all published files for the empty state. Add images to `public/blog/` and reference them as `![Description](/blog/image.jpg)` in Markdown.
+
+### GIFs and emoji
+
+- GIFs: `![A short demo](/blog/demo.gif)`, or any direct `.gif` URL.
+- Bundled emoji: type `:wave:`, `:cool:`, `:typing:`, `:coffee:`, `:giggle:`, `:cry:`, or `:sob:`.
+- Any [emoji.gg](https://emoji.gg/) emoji: copy its image address and write `![:name:](https://cdn3.emoji.gg/emojis/...gif)`. It renders inline at text size.
+- To add a shortcode, put `name.gif` and a `name.png` still in `public/emojis/`, then add `name` to `lib/emojis.ts`.
+
+GIFs show their first frame when motion is paused or reduced.
 
 Posts are generated at build time: run `npm run build` and redeploy after adding, editing, removing, or publishing a post. There is no CMS or login to configure. To preview a draft locally, temporarily set `draft: false` while running `npm run dev`; restore it before deploying if it is not ready.
 

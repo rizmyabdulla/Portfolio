@@ -1,6 +1,6 @@
 /* Header: actions, theme toggle, mobile menu */
 .header-right { display: flex; align-items: center; gap: 18px; }
-.theme-toggle, .menu-toggle { display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px dashed #8f9c9c; background: transparent; color: var(--ink); cursor: pointer; transition: background-color .2s, transform .2s; }
+.theme-toggle, .menu-toggle { display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px dashed #8f9c9c; background: transparent; color: var(--ink); cursor: var(--cursor-pointer); transition: background-color .2s, transform .2s; }
 .theme-toggle:hover, .menu-toggle:hover { background: var(--yellow); transform: rotate(-4deg); }
 .theme-toggle:focus-visible, .menu-toggle:focus-visible { outline: 2px dashed #326a96; outline-offset: 3px; }
 .menu-toggle { display: none; }
@@ -25,7 +25,7 @@
 /* Home extras */
 .currently { margin-top: 18px; display: inline-block; padding: 2px 12px; background: var(--yellow); transform: rotate(-.8deg); font-size: 21px; color: #5f604d; clip-path: polygon(1% 6%, 99% 0, 98% 95%, 0 100%); }
 .currently span { color: #718e94; margin-right: 4px; }
-.copy-email { display: flex; width: fit-content; align-items: center; gap: 8px; margin: 14px 0 0; padding: 1px 12px; border: 1px dashed #718b96; background: transparent; color: var(--ink); font-size: 19px; cursor: pointer; vertical-align: top; transition: background-color .2s; }
+.copy-email { display: flex; width: fit-content; align-items: center; gap: 8px; margin: 14px 0 0; padding: 1px 12px; border: 1px dashed #718b96; background: transparent; color: var(--ink); font-size: 19px; cursor: var(--cursor-pointer); vertical-align: top; transition: background-color .2s; }
 .copy-email:hover { background: var(--blue); }
 .copy-email:focus-visible { outline: 2px dashed #326a96; outline-offset: 3px; }
 
@@ -38,7 +38,7 @@
 
 /* Blog: filter + reading progress */
 .tag-filter { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
-.tag-filter button { padding: 2px 14px; border: 1px dashed #8f9c9c; background: transparent; color: var(--ink); font-size: 19px; cursor: pointer; transition: background-color .2s, transform .2s; }
+.tag-filter button { padding: 2px 14px; border: 1px dashed #8f9c9c; background: transparent; color: var(--ink); font-size: 19px; cursor: var(--cursor-pointer); transition: background-color .2s, transform .2s; }
 .tag-filter button:hover { background: var(--blue); }
 .tag-filter button[aria-pressed="true"] { background: var(--yellow); border-style: solid; transform: rotate(-1.2deg); }
 .tag-filter button:focus-visible { outline: 2px dashed #326a96; outline-offset: 3px; }
@@ -53,7 +53,7 @@ html[data-reveal="ready"]:not([data-motion="paused"]) [data-reveal]:not(.is-visi
 }
 
 /* Night notebook */
-:root[data-theme="dark"] { color-scheme: dark; --paper: #1d2220; --ink: #ebe8dd; --muted: #b4b9b0; --blue: #35566d; --yellow: #6a5f28; --rule: #2a3230; }
+:root[data-theme="dark"] { --cursor-default: url("/cursors/pencil-dark.svg") 2 2, auto; --cursor-pointer: url("/cursors/pencil-pointer-dark.svg") 2 2, pointer; color-scheme: dark; --paper: #1d2220; --ink: #ebe8dd; --muted: #b4b9b0; --blue: #35566d; --yellow: #6a5f28; --rule: #2a3230; }
 :root[data-theme="dark"] .paper-margin { background: #8a5a5a; opacity: .5; }
 :root[data-theme="dark"] .blue-dot, :root[data-theme="dark"] .tiny-star { color: #8fc0e0; }
 :root[data-theme="dark"] .project-card, :root[data-theme="dark"] .blog-empty, :root[data-theme="dark"] .post-prose table { background: #262c2a; border-color: #3b4440; }
@@ -118,6 +118,5 @@ html[data-motion="paused"] { scroll-behavior: auto; }
 :root[data-theme="dark"] .blog-endnote > span, :root[data-theme="dark"] .blog-empty > svg { color: #8fc0e0; }
 :root[data-theme="dark"] .post-prose th, :root[data-theme="dark"] .post-prose td { border-color: #3b4440; }
 :root[data-theme="dark"] .portrait-little-note > span, :root[data-theme="dark"] .portrait-photo-caption svg { color: #a9c6cc; }
-:root[data-theme="dark"] .portrait-joke-arrow { color: #7fc0cf; }
 :root[data-theme="dark"] .site-header, :root[data-theme="dark"] .site-footer, :root[data-theme="dark"] .social-links li a { border-color: #46504b; }
 :root[data-theme="dark"] .paper-tooltip { color: #f0f4f6; }

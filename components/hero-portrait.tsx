@@ -1,5 +1,6 @@
+import Image from "next/image";
 import { portfolio } from "@/lib/portfolio";
-import { PortraitInteraction } from "@/components/portrait-interaction";
+import portrait from "@/public/images/portrait-cutout.png";
 
 export function HeroPortrait() {
   return (
@@ -79,7 +80,7 @@ export function HeroPortrait() {
             <circle cx="282" cy="332" r="3" />
           </g>
         </svg>
-        <PortraitInteraction name={portfolio.name} />
+        <Image className="portrait-photo" src={portrait} alt={`Portrait of ${portfolio.name}`} sizes="(max-width: 560px) 280px, (max-width: 760px) 32vw, 340px" preload />
         <span className="portrait-little-note" aria-hidden="true">
           a work in progress <span>✳</span>
         </span>
@@ -98,46 +99,6 @@ export function HeroPortrait() {
           <span>hey, that&apos;s me!</span>
         </div>
       </figcaption>
-      <div className="portrait-joke">
-        <svg
-          className="portrait-joke-arrow"
-          viewBox="0 0 100 120"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M12 8
-     C35 8 43 25 43 48
-     L43 75
-     C43 92 50 103 60 108
-     M46 105 L60 108 L56 94"
-            stroke="currentColor"
-            strokeWidth="4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-        <span style={{ transform: "translateY(-20px)" }}>
-          Do I look like a kid?
-          <br />I ain&apos;t no kid!
-        </span>
-        <span className="animated-emoji portrait-joke-emoji" aria-hidden="true">
-          <img
-            className="emoji-moving"
-            src="/emojis/sob.gif"
-            width="30"
-            height="30"
-            alt=""
-          />
-          <img
-            className="emoji-still"
-            src="/emojis/sob.png"
-            width="30"
-            height="30"
-            alt=""
-          />
-        </span>
-      </div>
     </figure>
   );
 }

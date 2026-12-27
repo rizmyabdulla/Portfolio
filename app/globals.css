@@ -7,6 +7,8 @@
   --blue: #b0d4f1;
   --yellow: #f2e399;
   --rule: #d5e4e8;
+  --cursor-default: url("/cursors/pencil.svg") 2 2, auto;
+  --cursor-pointer: url("/cursors/pencil-pointer.svg") 2 2, pointer;
 }
 
 @theme inline {
@@ -17,7 +19,8 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 36px; }
+html { scroll-behavior: smooth; scroll-padding-top: 36px; cursor: var(--cursor-default); }
+a[href], button, summary, label[for], [role="button"], input[type="checkbox"]:enabled { cursor: var(--cursor-pointer); }
 body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--font-body), "Segoe Print", cursive; font-size: 20px; line-height: 1.6; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
@@ -118,7 +121,7 @@ h3 { font-size: 29px; line-height: 1.2; margin: 15px 0 9px; }
 .email-link:hover { color: #355c72; }
 .closing-arrow { position: absolute; top: 43px; right: 34px; color: #8a947e; }
 .copy-wrap { margin-top: 15px; }
-.domain-copy { display: inline-flex; align-items: center; gap: 13px; border: 0; padding: 0 4px; color: var(--ink); background: linear-gradient(var(--yellow), var(--yellow)) left 85% / 100% 55% no-repeat; cursor: pointer; font-size: 19px; }
+.domain-copy { display: inline-flex; align-items: center; gap: 13px; border: 0; padding: 0 4px; color: var(--ink); background: linear-gradient(var(--yellow), var(--yellow)) left 85% / 100% 55% no-repeat; cursor: var(--cursor-pointer); font-size: 19px; }
 .domain-copy:hover { background-size: 100% 85%; }
 .copy-status { display: block; font-size: 18px; color: #485e4f; min-height: 23px; }
 .social-links { margin: 0 0 56px; }

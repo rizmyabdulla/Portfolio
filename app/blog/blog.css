@@ -75,6 +75,17 @@
 .post-prose th, .post-prose td { padding: 10px 15px; border: 1px solid #cbd2c8; min-width: 120px; }
 .post-prose th { background: #e7e7dd; text-align: left; }
 .post-prose img { display: block; max-width: 100%; height: auto; margin: 26px auto; border: 1px solid #d1d1c4; }
+.post-prose .post-gif { display: block; width: fit-content; max-width: 100%; margin: 26px auto; }
+.post-prose .post-gif > * { display: block; max-width: 100%; height: auto; margin: 0; border: 1px solid #d1d1c4; }
+.post-prose .post-emoji { height: 1.4em; vertical-align: -.3em; }
+.post-prose .post-emoji > * { display: block; width: auto; height: 100%; max-width: none; margin: 0; border: 0; }
+.post-prose :is(.post-gif, .post-emoji) > .emoji-still { display: none; }
+html[data-motion="paused"] .post-prose :is(.post-gif, .post-emoji) > .emoji-moving { display: none; }
+html[data-motion="paused"] .post-prose :is(.post-gif, .post-emoji) > .emoji-still { display: block; }
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="on"]) .post-prose :is(.post-gif, .post-emoji) > .emoji-moving { display: none; }
+  html:not([data-motion="on"]) .post-prose :is(.post-gif, .post-emoji) > .emoji-still { display: block; }
+}
 .post-prose hr { border: 0; border-top: 1px dashed #9ba8a3; margin-block: 32px; }
 .post-signoff { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-top: 42px; padding: 26px 24px 10px; background: #ece8d8; border-radius: 2px; }
 .post-signoff > div:first-child > p:last-child { margin-top: 10px; font-size: 19px; }

@@ -1,3 +1,5 @@
+import { isEmojiName } from "./emojis";
+
 export type Heading = { id: string; text: string; level: 2 | 3 };
 
 export function createSlugger() {
@@ -10,7 +12,14 @@ export function createSlugger() {
   };
 }
 
-const plain = (text: string) => text.replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[`*_~]/g, "").trim();
+// Images and emoji are left out of heading text, matching the rendered heading's slug.
+const plain = (text: string) => text
+  .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+  .replace(/(`[^`]*`)|:([\w+-]+):/g, (match, code, name) => !code && isEmojiName(name) ? "" : match)
+  .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+  .replace(/[`*_~]/g, "")
+  .replace(/\s+/g, " ")
+  .trim();
 
 export function extractHeadings(markdown: string): Heading[] {
   const slug = createSlugger();

@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Markdown } from "../components/markdown";
+import { extractHeadings } from "../lib/headings";
 import { formatPostDate, getBlogPost, parseBlogPost, publishedBlogPosts, readBlogPosts } from "../lib/blog";
 
 function source(metadata: Record<string, unknown> = {}, content = "A small note.") {
@@ -73,7 +74,7 @@ test("formats dates consistently in UTC", () => {
 
 test("renders fenced code, tables, task lists, and strikethrough", () => {
   const html = renderToStaticMarkup(createElement(Markdown, { content: "## A heading\n\n```typescript\nconst note = 'hello';\n```\n\n| Idea | Next step |\n| --- | --- |\n| A note | Write |\n\n- [x] Done\n\n~~Old idea~~" }));
-  assert.match(html, /<h2>A heading<\/h2>/);
+  assert.match(html, /<h2 id="a-heading">A heading<\/h2>/);
   assert.match(html, /<pre><code class="language-typescript">/);
   assert.match(html, /<table>/);
   assert.match(html, /role="region" aria-label="Article table" tabindex="0"/);
@@ -86,4 +87,17 @@ test("does not execute raw HTML or allow javascript links, and secures external 
   assert.doesNotMatch(html, /<script|href="javascript:/i);
   assert.match(html, /href="https:\/\/example.com" target="_blank" rel="noopener noreferrer"/);
   assert.match(html, /href="\/blog">Internal/);
+});
+
+test("renders emoji shortcodes, emoji.gg emoji, and GIFs, leaving code and unknown names alone", () => {
+  const html = renderToStaticMarkup(createElement(Markdown, { content: "## Hi :wave: there\n\nNice :cool: `:cool:` :nope: 10:30\n\n![:blob:](https://cdn3.emoji.gg/emojis/1-blob.gif)\n\n![A demo](/blog/demo.gif)\n\n![A photo](/blog/photo.jpg)" }));
+  assert.match(html, /<h2 id="hi-there">/);
+  assert.equal(extractHeadings("## Hi :wave: there")[0].id, "hi-there");
+  assert.equal(extractHeadings("## Hi :wave: there")[0].text, "Hi there");
+  assert.match(html, /class="emoji-still" src="\/emojis\/cool\.png"/);
+  assert.match(html, /<code>:cool:<\/code> :nope: 10:30/);
+  assert.match(html, /class="animated-emoji post-emoji"><img class="emoji-moving" src="https:\/\/cdn3\.emoji\.gg/);
+  assert.match(html, /class="post-gif"><img class="emoji-moving" src="\/blog\/demo\.gif"/);
+  assert.match(html, /<canvas class="emoji-still"/);
+  assert.match(html, /<img src="\/blog\/photo\.jpg" alt="A photo"\/>/);
 });

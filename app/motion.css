@@ -7,7 +7,7 @@
 .closing-emoji { margin-top: 12px; }
 .paper-tooltip { position: fixed; z-index: 1000; width: max-content; max-width: min(240px, calc(100vw - 20px)); padding: 7px 12px; background: var(--blue); color: var(--ink); border: 1px solid #748d9d; border-radius: 2px 5px 3px 2px; box-shadow: 3px 3px 0 #44454318; font-family: var(--font-body), cursive; font-size: 18px; line-height: 1.4; pointer-events: none; transform: rotate(-1.5deg); animation: tooltip-arrive .12s ease-out; overflow-wrap: anywhere; }
 .paper-tooltip::before { content: ""; position: absolute; top: -5px; left: 13px; width: 8px; height: 8px; border-top: 1px solid #748d9d; border-left: 1px solid #748d9d; background: var(--blue); transform: rotate(45deg); }
-.motion-toggle { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; gap: 5px; padding: 3px 0; border: 0; background: transparent; color: var(--muted); font: inherit; cursor: pointer; }
+.motion-toggle { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; gap: 5px; padding: 3px 0; border: 0; background: transparent; color: var(--muted); font: inherit; cursor: var(--cursor-pointer); }
 .motion-toggle:hover, .motion-toggle:focus-visible { color: #355c72; }
 .motion-toggle span { border-bottom: 1px dashed #a5b1a6; }
 .hover-card { transition: transform .22s ease-out, box-shadow .22s, border-color .22s; }
@@ -16,7 +16,7 @@
 .profile-avatar, .nav-note { transition: transform .25s ease; }
 .name-highlight::after { transition: height .2s, transform .2s; }
 .tech-list li, .tech-list li:nth-child(even) { background: transparent; padding: 0; clip-path: none; transform: none; }
-.tech-chip { display: inline-flex; gap: 10px; align-items: center; padding: 8px 15px; background: #eae8df; clip-path: polygon(1% 5%, 99% 0, 98% 95%, 0 100%); transform: rotate(var(--chip-angle, -.6deg)); transition: transform .2s, background-color .2s; cursor: help; }
+.tech-chip { display: inline-flex; gap: 10px; align-items: center; padding: 8px 15px; background: #eae8df; clip-path: polygon(1% 5%, 99% 0, 98% 95%, 0 100%); transform: rotate(var(--chip-angle, -.6deg)); transition: transform .2s, background-color .2s; cursor: var(--cursor-pointer); }
 .tech-list li:nth-child(even) .tech-chip { --chip-angle: 1deg; background: #e4e9e5; }
 .tech-chip:focus-visible { outline: 2px dashed #326a96; outline-offset: -4px; background: var(--blue); }
 :is(.text-cta, .project-link, .intro-contact, .email-link, .back-top) { background-image: linear-gradient(var(--blue), var(--blue)); background-position: 0 90%; background-repeat: no-repeat; background-size: 0 65%; transition: background-size .22s, color .22s, gap .22s; }
