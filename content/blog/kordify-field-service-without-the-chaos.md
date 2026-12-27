@@ -6,7 +6,7 @@ tags: ["Kordify", "Field service", "Building"]
 draft: false
 ---
 
-Field service work is messy in a very specific way. The office is juggling jobs, quotes and invoices. The technician is in a basement, on a rural road, or somewhere with no signal at all. Somewhere in between, a job gets lost, a photo never gets uploaded, or an invoice goes out a week late.
+Field service work is messy in a very specific way. The office is juggling jobs, quotes and invoices. The technician is in a basement, on a rural road, or somewhere with no signal at all. Somewhere in between, a job gets lost, a photo never gets uploaded, or an invoice goes out a week late. :sob:
 
 [Kordify](https://getkordify.com) is my attempt to tidy that up. It's built around one idea: **run a job from request to invoice in one place.**
 
@@ -27,7 +27,7 @@ Here is the flow I wanted to make feel simple.
 2. **Dispatch and do the work.** Assign jobs from the web app. Technicians see them on their phone, work through the checklist, and capture photos and signatures, even offline.
 3. **Close and invoice.** A job only completes once its requirements are met. Then it becomes an invoice, and reminders chase it until it's paid.
 
-## Built for dead zones
+## Built for dead zones :cool:
 
 The part I care about most is the technician app. It's designed for basements, rural roads and dead zones, so the things technicians do all day keep working with no connection:
 
@@ -52,7 +52,7 @@ Beyond the core flow, Kordify already covers a lot of day-to-day ground:
 
 There's more, including roles, an activity log, automation rules and optional AI help for writing quote notes and job summaries.
 
-## Coming soon
+## Coming soon :typing:
 
 I'd rather be upfront about what isn't finished. Still on the way:
 
@@ -70,4 +70,4 @@ Pricing is per technician per month, and owners, admins and dispatchers are free
 
 If you run a small field team, or know someone who does, I'd love for you to give it a go at [getkordify.com](https://getkordify.com). Early users get a say in the roadmap, and I do reply to every message.
 
-Questions or ideas? [Say hello](mailto:rizmyabdulla@gmail.com).
+Questions or ideas? [Say hello](mailto:rizmyabdulla@gmail.com). :wave:

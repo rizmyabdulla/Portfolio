@@ -25,3 +25,11 @@ console.log(note);
 | Idea | Next step |
 | --- | --- |
 | A new note | Write the first paragraph |
+
+## Emoji and GIFs
+
+Type a shortcode for a bundled emoji: :wave: :cool: :typing: :coffee: :giggle: :cry: :sob:
+
+Use an image address for any emoji.gg emoji: ![:blobcool:](https://cdn3.emoji.gg/emojis/213649-blobcool.gif)
+
+For a full-size GIF, add the file to `public/blog/` and write `![What it shows](/blog/demo.gif)`.

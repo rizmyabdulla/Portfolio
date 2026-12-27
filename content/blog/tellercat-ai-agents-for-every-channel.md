@@ -6,7 +6,7 @@ tags: ["TellerCat", "AI", "Building"]
 draft: false
 ---
 
-Businesses answer customers in a lot of places: WhatsApp, Instagram, email, a website chat box, the phone. Replies slow down. Messages get lost. And the usual fixes are either helpdesks priced per seat, or developer platforms that need engineers to wire everything together.
+Businesses answer customers in a lot of places: WhatsApp, Instagram, email, a website chat box, the phone. Replies slow down. Messages get lost. :cry: And the usual fixes are either helpdesks priced per seat, or developer platforms that need engineers to wire everything together.
 
 [TellerCat](https://tellercat.com) is what I'm building to close that gap. A business puts an AI agent on its customer channels, with its own team always **one click away**.
 
@@ -34,7 +34,7 @@ A customer might message on WhatsApp on Monday, email on Tuesday, and phone on F
 
 Channels use the official APIs with the business's own accounts. No shared numbers, and no unofficial WhatsApp connectors that risk getting an account banned.
 
-## An agent that doesn't make things up
+## An agent that doesn't make things up :cool:
 
 This is the principle I'm most stubborn about. The agent answers only from what you give it: your website, your documents, your FAQs and your connected tools. When it can't answer, it says so.
 
@@ -69,7 +69,7 @@ Around the core, there's a lot designed to keep things practical:
 - **20 languages** in chat and voice at launch, with replies in the customer's own language
 - **Integrations** with Google Calendar, Google Sheets, Shopify, WooCommerce, Stripe and HubSpot
 
-## How I'm building it
+## How I'm building it :coffee:
 
 Under the hood, the pieces I picked are deliberately boring and well-proven. Chatwoot handles channels and conversations. My own backend, built with Python and FastAPI, runs the agents, billing and tenants. LiveKit Agents runs both text and voice turns, Temporal handles durable work like reminders and campaigns, and Postgres with pgvector stores the knowledge. Staff only ever see TellerCat's own web app.
 
@@ -81,4 +81,4 @@ Prices aren't published yet. They'll be set from real measured costs. The plan i
 
 If you'd like to hear when it opens, you can join the early-access list at [tellercat.com](https://tellercat.com). It's a single email when it's ready.
 
-Got thoughts or a use case in mind? [Say hello](mailto:rizmyabdulla@gmail.com).
+Got thoughts or a use case in mind? [Say hello](mailto:rizmyabdulla@gmail.com). :wave:
